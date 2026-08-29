@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="{{ url_for('main.index') }}" class="navbar__brand">
+      <span class="navbar__brand-mark"></span>
+      {{ restaurant_name }}
+    </a>
+
+    <button class="navbar__toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+      <span class="navbar__toggle-bar"></span>
+    </button>
+
+    <ul class="navbar__links">
+      <li><a href="{{ url_for('main.index') }}">Accueil</a></li>
+      <li><a href="{{ url_for('main.plates') }}">Plats</a></li>
+      <li><a href="{{ url_for('main.recipes') }}">Recettes</a></li>
+      {% if current_user.is_authenticated %}
+        <li><a href="{{ url_for('booking.my_bookings') }}">Mes réservations</a></li>
+        <li><a href="{{ url_for('auth.logout') }}">Déconnexion</a></li>
+      {% else %}
+        <li><a href="{{ url_for('auth.login') }}">Connexion</a></li>
+      {% endif %}
+      <li><a href="{{ url_for('booking.booking') }}" class="navbar__cta">Réserver</a></li>
+    </ul>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Recettes — {{ restaurant_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Dans les coulisses</span>
+      <h1>Nos recettes</h1>
+      <p>Un aperçu des préparations qui font la signature de {{ restaurant_name }}.</p>
+    </div>
+
+    {% if recipes %}
+      <div class="grid grid--3">
+        {% for recipe in recipes %}
+          <article class="card">
+            <div class="card__image-wrap">
+              <img src="{{ url_for('static', filename=recipe.image) }}" alt="{{ recipe.name }}" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3>{{ recipe.name }}</h3>
+              <p>{{ recipe.description }}</p>
+              {% if recipe.ingredients_list %}
+                <div class="card__tags">
+                  {% for ingredient in recipe.ingredients_list %}
+                    <span class="tag">{{ ingredient }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">Aucune recette n'est disponible pour le moment.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

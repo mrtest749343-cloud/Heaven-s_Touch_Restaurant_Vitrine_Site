@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <h3>{{ restaurant_name }}</h3>
+      <p>Une cuisine généreuse, pensée comme un moment suspendu.</p>
+    </div>
+
+    <div>
+      <h3>Navigation</h3>
+      <p><a href="{{ url_for('main.plates') }}">Plats</a></p>
+      <p><a href="{{ url_for('main.recipes') }}">Recettes</a></p>
+      <p><a href="{{ url_for('booking.booking') }}">Réserver une table</a></p>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      {% if site_contact %}
+        <p>{{ site_contact.get('address', '') }}</p>
+        <p><a href="tel:{{ site_contact.get('phone', '') }}">{{ site_contact.get('phone', '') }}</a></p>
+        <p><a href="mailto:{{ site_contact.get('email_contact', '') }}">{{ site_contact.get('email_contact', '') }}</a></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    &copy; {{ current_year }} {{ restaurant_name }}. Tous droits réservés.
+  </div>
+</footer>

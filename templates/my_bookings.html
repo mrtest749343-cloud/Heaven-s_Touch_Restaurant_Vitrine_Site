@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Mes réservations — {{ restaurant_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Votre compte</span>
+      <h1>Mes réservations</h1>
+    </div>
+
+    {% if bookings %}
+      <div class="bookings-list">
+        {% for booking in bookings %}
+          <div class="booking-row">
+            <div class="booking-row__info">
+              <span><strong>{{ booking.date }}</strong> à <strong>{{ booking.time_slot }}</strong></span>
+              <span>{{ booking.nb_guests }} convive(s)</span>
+              <span>Table {{ booking.table_ref }}</span>
+              <span class="status-badge status-badge--{{ 'confirmed' if booking.status == 'confirmed' else 'cancelled' }}">
+                {{ 'Confirmée' if booking.status == 'confirmed' else 'Annulée' }}
+              </span>
+            </div>
+            {% if booking.status == 'confirmed' %}
+              <form method="POST" action="{{ url_for('booking.cancel', booking_id=booking.id) }}"
+                    onsubmit="return confirm('Confirmer l\'annulation de cette réservation ?');">
+                <button type="submit" class="btn-danger-text">Annuler</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">
+        Vous n'avez pas encore de réservation.
+        <br>
+        <a href="{{ url_for('booking.booking') }}" class="btn btn-primary" style="margin-top: var(--space-md);">Réserver une table</a>
+      </p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

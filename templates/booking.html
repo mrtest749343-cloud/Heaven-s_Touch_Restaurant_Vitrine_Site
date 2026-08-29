@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Réserver une table — {{ restaurant_name }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/booking.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="section section--tight">
+  <div class="container booking-page">
+
+    <div class="booking-info">
+      <span class="eyebrow" style="color: var(--color-gold-500);">Réservation</span>
+      <h2>Réservez votre table</h2>
+      <p>Confirmation immédiate par email dès validation de votre créneau.</p>
+      <ul>
+        <li>✦ Capacité : 40 tables, 120 places</li>
+        <li>✦ Créneaux toutes les 30 minutes</li>
+        <li>✦ Réservation possible sans compte, mais un compte vous permet de suivre et annuler vos réservations</li>
+      </ul>
+    </div>
+
+    <form class="form form--wide" method="POST" action="{{ url_for('booking.booking') }}">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Nom complet</label>
+          <input type="text" id="full_name" name="full_name" required
+                 value="{{ prefill.full_name if prefill else '' }}">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required
+                 value="{{ prefill.email if prefill else '' }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Téléphone</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+228 00 00 00 00">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+          <label for="nb_guests">Nombre de convives</label>
+          <input type="number" id="nb_guests" name="nb_guests" min="1" max="20" required value="2">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="time_slot">Créneau horaire</label>
+        <select id="time_slot" name="time_slot" required>
+          <option value="">Choisissez d'abord une date</option>
+        </select>
+        <p id="slot-status" class="slot-status"></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirmer la réservation</button>
+
+      {% if not current_user.is_authenticated %}
+        <p class="form-footer-link">
+          <a href="{{ url_for('auth.login') }}">Connectez-vous</a> pour retrouver vos réservations plus facilement.
+        </p>
+      {% endif %}
+    </form>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Notre menu — {{ restaurant_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">La carte</span>
+      <h1>Nos plats</h1>
+      <p>Une sélection de plats préparés avec des produits frais et de saison.</p>
+    </div>
+
+    {% if plates %}
+      <div class="grid grid--3">
+        {% for plate in plates %}
+          <article class="card">
+            <div class="card__image-wrap">
+              <img src="{{ url_for('static', filename=plate.image) }}" alt="{{ plate.name }}" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3>{{ plate.name }}</h3>
+              <p>{{ plate.description }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="text-center" style="margin-top: var(--space-lg);">
+        <a href="{{ url_for('booking.booking') }}" class="btn btn-primary">Réserver une table</a>
+      </div>
+    {% else %}
+      <p class="empty-state">Le menu n'est pas disponible pour le moment.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

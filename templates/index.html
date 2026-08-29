@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{{ restaurant_name }} — Une cuisine généreuse, un instant suspendu{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero__inner">
+    <span class="eyebrow">Bienvenue chez</span>
+    <h1 class="hero__title">{{ restaurant_name }} — une cuisine <em>qui vous ressemble</em></h1>
+    <p class="hero__subtitle">
+      <!-- Contenu éditable : à remplacer par la description définitive du restaurant. -->
+      Ici, chaque plat est pensé comme une attention. Des produits choisis avec soin,
+      une cuisine généreuse et un service attentif, pour transformer un simple repas
+      en un moment qu'on n'oublie pas.
+    </p>
+    <div class="hero__actions">
+      <a href="{{ url_for('booking.booking') }}" class="btn btn-primary">Réserver une table</a>
+      <a href="{{ url_for('main.plates') }}" class="btn btn-outline">Découvrir le menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section ambition-section">
+  <div class="container ambition">
+    <div class="ambition__image">
+      <img src="{{ url_for('static', filename='images/placeholders/hero_placeholder.jpg') }}"
+           alt="Salle du restaurant Heaven's Touch" loading="lazy">
+    </div>
+    <div>
+      <span class="eyebrow">Notre ambition</span>
+      <h2>Une table où l'exigence rencontre la chaleur</h2>
+      <!-- Contenu éditable : ambition/description du restaurant. -->
+      <p>
+        Heaven's Touch est né d'une idée simple : offrir une cuisine soignée dans un
+        cadre chaleureux, où chaque convive se sent attendu. Notre équipe travaille
+        des produits frais et de saison pour composer une carte qui évolue avec
+        respect pour la tradition et goût du détail.
+      </p>
+      <p>
+        Que ce soit pour un déjeuner rapide, un dîner en famille ou une occasion
+        spéciale, notre ambition reste la même : que vous repartiez avec le sentiment
+        d'avoir vécu un vrai moment.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-ornament">✦</div>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">À la carte</span>
+      <h2>Quelques plats signature</h2>
+    </div>
+    <div class="grid grid--3">
+      {% for plate in plates_preview %}
+        <article class="card">
+          <div class="card__image-wrap">
+            <img src="{{ url_for('static', filename=plate.image) }}" alt="{{ plate.name }}" loading="lazy">
+          </div>
+          <div class="card__body">
+            <h3>{{ plate.name }}</h3>
+            <p>{{ plate.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="text-center" style="margin-top: var(--space-lg);">
+      <a href="{{ url_for('main.plates') }}" class="btn btn-outline">Voir tout le menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Horaires</span>
+      <h2>Quand venir nous voir</h2>
+    </div>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Jour</th>
+          <th>Horaires</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in schedules %}
+          <tr>
+            <td>{{ row.day }}</td>
+            <td>
+              {% if row.opening_hour and row.closing_hour %}
+                {{ row.opening_hour }} — {{ row.closing_hour }}
+              {% else %}
+                Fermé
+              {% endif %}
+            </td>
+            <td>{{ row.note }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Réservez votre table dès maintenant</h2>
+      <p>Quelques clics suffisent — confirmation immédiate par email.</p>
+      <a href="{{ url_for('booking.booking') }}" class="btn" style="background: var(--color-white); color: var(--color-red-700);">Je réserve</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

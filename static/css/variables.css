@@ -1,0 +1,58 @@
+/* ==========================================================================
+   variables.css — Design tokens de Heaven's Touch
+   Palette : rouge profond dominant (chaleur, gourmandise), rehaussé d'un
+   or discret (le "toucher céleste") et d'un bleu nuit en usage secondaire.
+   ========================================================================== */
+
+:root {
+  /* --- Couleurs principales -------------------------------------------- */
+  --color-red-900: #5c0d16;   /* rouge très profond — texte sur fond clair, hover */
+  --color-red-700: #8a1622;   /* rouge principal — header, CTA */
+  --color-red-500: #a11d2b;   /* rouge d'accent — liens, bordures actives */
+  --color-red-100: #f6e3e2;   /* rouge très clair — fonds de badges, hover discret */
+
+  --color-gold-500: #c99a3c;  /* or discret — "le toucher céleste", accents rares */
+  --color-gold-100: #f4e9d2;
+
+  --color-navy-700: #1f2f45;  /* bleu nuit — usage secondaire/tertiaire uniquement */
+  --color-navy-100: #e3e8ef;
+
+  --color-cream-50: #fbf7f2;  /* fond principal, chaleureux et lumineux */
+  --color-cream-100: #f3ece2;
+
+  --color-ink-900: #241914;   /* texte principal, brun très sombre (pas de noir pur) */
+  --color-ink-600: #5a4a40;   /* texte secondaire */
+  --color-ink-300: #a6968a;   /* texte discret, placeholders */
+
+  --color-white: #ffffff;
+  --color-success: #2f6b3f;
+  --color-error: #a11d2b;
+
+  /* --- Typographie ------------------------------------------------------- */
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-hero: clamp(2.4rem, 5vw + 1rem, 4.2rem);
+  --fs-h1: clamp(2rem, 3vw + 1rem, 2.8rem);
+  --fs-h2: clamp(1.5rem, 2vw + 1rem, 2rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* --- Espacements -------------------------------------------------------- */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* --- Divers -------------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 12px 32px -12px rgba(36, 25, 20, 0.25);
+  --shadow-card: 0 8px 24px -10px rgba(36, 25, 20, 0.18);
+  --max-width: 1180px;
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
